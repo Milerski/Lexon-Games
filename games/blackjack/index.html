@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blackjack — Lexon Games</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bj-app">
+    <!-- Top Info Bar -->
+    <header class="bj-header">
+      <div class="bj-title">♠ BLACKJACK</div>
+
+      <div class="bj-hud">
+        <div class="hud-pill hud-bankroll" id="hudBankroll">Zůstatek: 1 000 Kč</div>
+        <div class="hud-pill hud-bet" id="hudBet">Sázka: 0 Kč</div>
+        <div class="hud-pill hud-stats" id="hudStats">V: 0 &bull; P: 0 &bull; R: 0</div>
+      </div>
+
+      <div class="bj-header-actions">
+        <button id="btnResetGame" class="hdr-btn hdr-btn--gold" type="button">↻ Nová hra</button>
+        <button id="btnShowRules" class="hdr-btn" type="button">? Pravidla</button>
+      </div>
+    </header>
+
+    <!-- Main Felt Table (Canvas renders exact casino table, cards, chips, shadows) -->
+    <main class="bj-table-wrap">
+      <canvas id="tableCanvas"></canvas>
+    </main>
+
+    <!-- Bottom Controls -->
+    <footer class="bj-controls">
+      <!-- Betting Controls -->
+      <div id="betControls" class="controls-row">
+        <span class="chips-label">ŽETONY:</span>
+        <div id="chipsContainer" class="chips-container"></div>
+        <div class="controls-sep"></div>
+        <button id="btnRepeat" class="act-btn act-btn--slate" type="button">OPAKOVAT</button>
+        <button id="btnClear" class="act-btn act-btn--muted" type="button">VYMAZAT</button>
+        <button id="btnAllIn" class="act-btn act-btn--red" type="button">ALL-IN</button>
+        <button id="btnDeal" class="act-btn act-btn--green act-btn--lg" type="button">▶ ROZDAT</button>
+      </div>
+
+      <!-- Player Turn Controls -->
+      <div id="playControls" class="controls-row hidden">
+        <button id="btnHit" class="act-btn act-btn--green act-btn--lg" type="button">DALŠÍ KARTA (H)</button>
+        <button id="btnStand" class="act-btn act-btn--amber act-btn--lg" type="button">STÁT (S)</button>
+        <button id="btnDouble" class="act-btn act-btn--blue act-btn--lg" type="button">DOUBLE 2× (D)</button>
+        <button id="btnSplit" class="act-btn act-btn--purple act-btn--lg" type="button">SPLIT (P)</button>
+      </div>
+
+      <!-- Round Over Controls -->
+      <div id="overControls" class="controls-row hidden">
+        <button id="btnNewRound" class="act-btn act-btn--green act-btn--lg" type="button">DALŠÍ KOLO (Enter)</button>
+        <button id="btnSameBet" class="act-btn act-btn--blue act-btn--lg" type="button">STEJNÁ SÁZKA A ROZDAT</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rulesModal" class="bj-modal hidden" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="bj-modal-card">
+      <h2 id="rulesTitle">Pravidla Blackjacku</h2>
+      <ul>
+        <li>Cílem je dostat se součtem karet co nejblíže 21, aniž bys ji přesáhl.</li>
+        <li>Obrázkové karty (J, Q, K) mají hodnotu 10, Eso je 11 nebo 1.</li>
+        <li>Přirozený Blackjack (Eso + 10/J/Q/K z prvních 2 karet) vyplácí 3:2.</li>
+        <li>Krupiér musí brát karty do 17 včetně a na 17 stojí.</li>
+        <li><strong>Double 2×:</strong> zdvojnásobí sázku a vezme přesně 1 kartu.</li>
+        <li><strong>Split:</strong> rozdělí dvě karty stejné hodnoty na dvě samostatné ruce.</li>
+      </ul>
+      <p class="bj-shortcuts">
+        Klávesové zkratky: <strong>H / Mezerník</strong> = Další karta, <strong>S</strong> = Stát,
+        <strong>D</strong> = Double, <strong>P</strong> = Split, <strong>Enter</strong> = Rozdat / Další kolo.
+      </p>
+      <div class="bj-modal-actions">
+        <button id="btnCloseRules" class="act-btn act-btn--blue" type="button">Rozumím</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Refill Bankroll Modal -->
+  <div id="refillModal" class="bj-modal hidden" role="dialog" aria-modal="true" aria-labelledby="refillTitle">
+    <div class="bj-modal-card">
+      <h2 id="refillTitle">Došly žetony</h2>
+      <p id="refillText">Máš jen 0 Kč. Chceš doplnit žetony na 1 000 Kč?</p>
+      <div class="bj-modal-actions">
+        <button id="btnCancelRefill" class="act-btn act-btn--muted" type="button">Zůstat u stolu</button>
+        <button id="btnConfirmRefill" class="act-btn act-btn--green" type="button">Doplnit na 1 000 Kč</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+/**
+ * Katalog her pro portál Lexon Games.
+ * Zatím je prázdný – jakmile přidáš hru (např. z GitHubu), stačí vložit objekt do pole PORTAL_GAMES.
+ *
+ * Příklad položky:
+ * {
+ *   id: "moje-hra",
+ *   slug: "moje-hra",
+ *   title: "Název hry",
+ *   category: "arcade",
+ *   description: "Krátký popis hry.",
+ *   controls: "Šipky nebo WASD pro pohyb, Mezerník pro skok.",
+ *   thumbnail: "games/moje-hra/thumb.png", // volitelné
+ *   url: "games/moje-hra/index.html",       // lokální cesta nebo URL hry
+ *   githubUrl: "https://github.com/uzivatel/repo", // volitelné
+ *   tags: ["arkáda", "pixel"],
+ *   isNew: true,
+ *   plays: 0,
+ *   addedAt: "2026-12-10"
+ * }
+ */
+
+window.PORTAL_CATEGORIES = [
+  { id: "all", label: "Všechny hry", icon: "🎮" },
+  { id: "cards", label: "Karetní", icon: "🃏" },
+  { id: "action", label: "Akční", icon: "💥" },
+  { id: "arcade", label: "Arkády", icon: "🕹️" },
+  { id: "puzzle", label: "Logické", icon: "🧩" },
+  { id: "racing", label: "Závodní", icon: "🏎️" },
+  { id: "adventure", label: "Dobrodružné", icon: "🗺️" },
+  { id: "strategy", label: "Strategie", icon: "♟️" },
+  { id: "sports", label: "Sportovní", icon: "⚽" },
+  { id: "multiplayer", label: "Pro 2 hráče", icon: "👥" }
+];
+
+window.PORTAL_GAMES = [
+  {
+    id: "blackjack",
+    slug: "blackjack",
+    title: "Blackjack",
+    category: "cards",
+    description:
+      "Kasinový Blackjack přímo v prohlížeči se 4 balíčky karet, žetony, podporou Double 2×, Splitu i výplaty 3:2 za přirozený Blackjack.",
+    controls:
+      "Myší klikni na žetony a akční tlačítka. Klávesové zkratky: H / Mezerník = Další karta, S = Stát, D = Double 2×, P = Split, Enter = Rozdat / Další kolo.",
+    thumbnail: "games/blackjack/thumb.svg",
+    url: "games/blackjack/index.html",
+    githubUrl: "https://github.com/Milerski/blackjack",
+    tags: ["karetní", "kasino", "blackjack", "21"],
+    isNew: true,
+    plays: 0,
+    addedAt: "2026-12-10"
+  }
+];
