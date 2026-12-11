@@ -23,6 +23,7 @@
 window.PORTAL_CATEGORIES = [
   { id: "all", label: "Všechny hry", icon: "🎮" },
   { id: "cards", label: "Karetní", icon: "🃏" },
+  { id: "casino", label: "Kasino", icon: "🎰" },
   { id: "action", label: "Akční", icon: "💥" },
   { id: "arcade", label: "Arkády", icon: "🕹️" },
   { id: "puzzle", label: "Logické", icon: "🧩" },
@@ -50,5 +51,22 @@ window.PORTAL_GAMES = [
     isNew: true,
     plays: 0,
     addedAt: "2026-12-10"
+  },
+  {
+    id: "ruleta",
+    slug: "ruleta",
+    title: "Evropská ruleta",
+    category: "casino",
+    description:
+      "Animovaná Evropská ruleta s 37 čísly (0–36), kuličkou, 3D stojanem žetonů (10–500 Kč), zvýrazněním pokrytých čísel při najetí myší a historií posledních kol.",
+    controls:
+      "Vyber žeton ve stojanu a levým kliknutím na plátno vsaď (35:1 číslo, 2:1 řada/tucet, 1:1 rovné sázky). Pravým kliknutím odebereš celé pole. K dispozici Zpět, Vymazat, Zopakovat, 2× Zdvojnásobit a +1 000 Kč.",
+    thumbnail: "games/ruleta/thumb.svg",
+    url: "games/ruleta/index.html",
+    githubUrl: "https://github.com/Milerski/ruleta-LexonGames",
+    tags: ["ruleta", "kasino", "evropská ruleta", "žetony"],
+    isNew: true,
+    plays: 0,
+    addedAt: "2026-12-11"
   }
 ];
