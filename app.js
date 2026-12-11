@@ -121,6 +121,21 @@
     return found ? found.icon : "🎮";
   }
 
+  function getGameCategories(game) {
+    if (Array.isArray(game.categories) && game.categories.length > 0) {
+      return game.categories;
+    }
+    if (Array.isArray(game.category)) {
+      return game.category;
+    }
+    return game.category ? [game.category] : [];
+  }
+
+  function formatGameCategories(game) {
+    const cats = getGameCategories(game);
+    return cats.length > 0 ? cats.map(getCategoryLabel).join(" • ") : "Ostatní";
+  }
+
   function getGamePlays(game) {
     return (game.plays || 0) + (state.plays[game.slug] || 0);
   }
@@ -135,7 +150,8 @@
     const query = state.search.trim().toLowerCase();
 
     let list = games.filter((game) => {
-      if (state.category !== "all" && game.category !== state.category) {
+      const gameCats = getGameCategories(game);
+      if (state.category !== "all" && !gameCats.includes(state.category)) {
         return false;
       }
       if (state.onlyFavorites && !state.favorites.includes(game.slug)) {
@@ -148,7 +164,7 @@
         const haystack = [
           game.title || "",
           game.description || "",
-          getCategoryLabel(game.category),
+          ...gameCats.map(getCategoryLabel),
           ...(Array.isArray(game.tags) ? game.tags : [])
         ]
           .join(" ")
@@ -177,7 +193,7 @@
       const count =
         cat.id === "all"
           ? games.length
-          : games.filter((game) => game.category === cat.id).length;
+          : games.filter((game) => getGameCategories(game).includes(cat.id)).length;
 
       const btn = document.createElement("button");
       btn.type = "button";
@@ -222,7 +238,7 @@
     } else {
       const fallback = document.createElement("div");
       fallback.className = "game-thumb-fallback";
-      fallback.textContent = getCategoryIcon(game.category);
+      fallback.textContent = getCategoryIcon(getGameCategories(game)[0]);
       thumb.appendChild(fallback);
     }
 
@@ -265,7 +281,7 @@
     body.innerHTML = `
       <h3 class="game-card-title"></h3>
       <div class="game-card-meta">
-        <span>${getCategoryLabel(game.category)}</span>
+        <span>${formatGameCategories(game)}</span>
         <span>${getGamePlays(game)}×</span>
       </div>
     `;
@@ -325,7 +341,7 @@
   }
 
   function renderPlayer(game) {
-    els.playerCategoryLabel.textContent = getCategoryLabel(game.category);
+    els.playerCategoryLabel.textContent = formatGameCategories(game);
     els.playerGameTitle.textContent = game.title;
     els.playerGamePlays.textContent = `${getGamePlays(game)} spuštění`;
     els.playerGameDesc.textContent = game.description || "Bez popisu.";

@@ -39,7 +39,7 @@ window.PORTAL_GAMES = [
     id: "blackjack",
     slug: "blackjack",
     title: "Blackjack",
-    category: "cards",
+    categories: ["cards", "casino"],
     description:
       "Kasinový Blackjack přímo v prohlížeči se 4 balíčky karet, žetony, podporou Double 2×, Splitu i výplaty 3:2 za přirozený Blackjack.",
     controls:
