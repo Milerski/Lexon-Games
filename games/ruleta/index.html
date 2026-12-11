@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evropská ruleta — Lexon Games</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="rl-app">
+    <!-- Horní lišta -->
+    <header class="rl-header">
+      <div class="rl-stats-cards">
+        <div class="stat-card">
+          <span class="stat-title">ZŮSTATEK</span>
+          <strong class="stat-val stat-val--gold" id="lblBalance">1 000 Kč</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">VSAZENO</span>
+          <strong class="stat-val" id="lblBet">0 Kč</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">POSLEDNÍ VÝHRA</span>
+          <strong class="stat-val stat-val--green" id="lblLastWin">0 Kč</strong>
+        </div>
+      </div>
+
+      <div class="rl-header-right">
+        <div class="history-card">
+          <span class="history-title">POSLEDNÍ ČÍSLA</span>
+          <canvas id="historyCanvas"></canvas>
+        </div>
+        <button id="btnRules" class="hdr-btn" type="button">? Výplaty</button>
+      </div>
+    </header>
+
+    <!-- Hlavní herní stůl -->
+    <main class="rl-main">
+      <!-- Levý sloupec: Kolo + Výsledek -->
+      <section class="rl-left">
+        <div class="wheel-wrap">
+          <canvas id="wheelCanvas"></canvas>
+        </div>
+        <div class="result-card">
+          <canvas id="resultOrbCanvas" width="38" height="38"></canvas>
+          <div class="result-texts">
+            <div class="result-title" id="lblResult">Připraveno ke hře</div>
+            <div class="result-sub" id="lblResultSub">Vsaďte žetony na plátno a roztočte kolo</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pravý sloupec: Sázecí plátno + 3D stojan žetonů + Tlačítka -->
+      <section class="rl-right">
+        <div class="table-wrap">
+          <canvas id="tableCanvas"></canvas>
+        </div>
+        <div class="rack-wrap">
+          <canvas id="rackCanvas"></canvas>
+        </div>
+        <div class="ctrl-bar">
+          <div class="ctrl-group">
+            <button id="btnUndo" class="ctrl-btn" type="button">↶ Zpět</button>
+            <button id="btnClear" class="ctrl-btn" type="button">✕ Vymazat</button>
+            <button id="btnRepeat" class="ctrl-btn" type="button">↻ Zopakovat</button>
+            <button id="btnDouble" class="ctrl-btn" type="button">2× Zdvojnásobit</button>
+          </div>
+          <div class="ctrl-group">
+            <button id="btnTopUp" class="ctrl-btn ctrl-btn--blue" type="button">+1 000 Kč</button>
+            <button id="btnSpin" class="ctrl-btn ctrl-btn--spin" type="button">ROZTOČIT KOLO</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Spodní stavový řádek -->
+    <footer class="rl-status" id="lblStatus">
+      Vyberte žeton dole a kliknutím na plátno umístěte sázku.
+    </footer>
+  </div>
+
+  <!-- Okno přehledu výplat -->
+  <div id="rulesModal" class="rl-modal hidden" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="rl-modal-card">
+      <h2 id="rulesTitle">Přehled výplat – Evropská ruleta</h2>
+      <ul>
+        <li><strong>Přímá sázka na číslo (0–36):</strong> 35 : 1</li>
+        <li><strong>Řada (2:1) nebo Dvanáctka (1. 12 / 2. 12 / 3. 12):</strong> 2 : 1</li>
+        <li><strong>Rovné sázky (1–18, 19–36, Sudá, Lichá, Červená, Černá):</strong> 1 : 1</li>
+      </ul>
+      <p>
+        Poznámka: Při padnutí nuly (0) vyhrávají pouze sázky na číslo 0. Levým kliknutím žeton přidáte, pravým kliknutím odeberete celé pole.
+      </p>
+      <div class="rl-modal-actions">
+        <button id="btnCloseRules" class="ctrl-btn ctrl-btn--blue" type="button">Rozumím</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Okno upozornění (např. prázdná sázka) -->
+  <div id="noticeModal" class="rl-modal hidden" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <div class="rl-modal-card">
+      <h2 id="noticeTitle">Žádná sázka</h2>
+      <p id="noticeText">Nejprve vsaďte alespoň jeden žeton na plátno.</p>
+      <div class="rl-modal-actions">
+        <button id="btnCloseNotice" class="ctrl-btn ctrl-btn--spin" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
